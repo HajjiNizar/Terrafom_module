@@ -1,0 +1,25 @@
+name: Terraform Static Site CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform-module-ci:
+    name: Terraform Module CI
+
+    uses: Nizar-DevOps/github-actions-templates/.github/workflows/terraform-module-ci.yml@main
+
+    with:
+      working_directory: "."
+      terraform_version: "1.5.6"
